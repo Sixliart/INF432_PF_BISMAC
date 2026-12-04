@@ -1,0 +1,28 @@
+# Dependencias para los notebooks de minería de datos (INF432 · Bismac)
+# Conexión a la capa Gold en SQL Server (sin credenciales en código)
+pyodbc>=5.1
+SQLAlchemy>=2.0
+
+# Manipulación y análisis numérico
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+
+# Series temporales (D1 y D3: Prophet y SARIMA)
+prophet>=1.1
+statsmodels>=0.14
+pmdarima>=2.0
+
+# Agrupamiento y evaluación (D2: K-means y DBSCAN)
+scikit-learn>=1.5
+
+# Visualización
+matplotlib>=3.8
+seaborn>=0.13
+
+# Ejecución de notebooks (.ipynb)
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+jupyter_client>=8.6
+

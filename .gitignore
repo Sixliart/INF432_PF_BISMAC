@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.bak
+*.mdf
+*.ldf
+.env
+data/raw/Global_Superstore*.csv
