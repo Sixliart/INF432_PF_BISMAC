@@ -6,3 +6,4 @@ __pycache__/
 *.ldf
 .env
 data/raw/Global_Superstore*.csv
+reconstruccion_log.txt
