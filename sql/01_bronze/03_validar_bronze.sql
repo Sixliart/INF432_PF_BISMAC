@@ -15,23 +15,31 @@ Nota          : Si se ejecuta desde SSMS, reemplazar $(DATA_DIR) o configurar
 USE bismac_dw;
 GO
 
--- Registrar la ruta de trabajo recibida por sqlcmd en etl.dwh_config
-MERGE etl.dwh_config AS tgt
-USING (
-    SELECT
-        N'data_processed_dir' AS config_key,
-        N'$(DATA_DIR)'        AS config_value,
-        N'Ruta a data/processed/ utilizada por bronze.load_bronze' AS description
-) AS src
-ON tgt.config_key = src.config_key
-WHEN MATCHED THEN
-    UPDATE SET
-        tgt.config_value   = src.config_value,
-        tgt.description    = src.description,
-        tgt.dwh_updated_at = SYSDATETIME()
-WHEN NOT MATCHED THEN
-    INSERT (config_key, config_value, description)
-    VALUES (src.config_key, src.config_value, src.description);
+-- Registrar la ruta de trabajo recibida por sqlcmd en etl.dwh_config (solo si fue sustituida)
+DECLARE @resolved_dir NVARCHAR(500) = N'$(DATA_DIR)';
+IF @resolved_dir NOT LIKE N'%' + CHAR(36) + N'(%' AND LTRIM(RTRIM(@resolved_dir)) <> N''
+BEGIN
+    MERGE etl.dwh_config AS tgt
+    USING (
+        SELECT
+            N'data_processed_dir' AS config_key,
+            @resolved_dir         AS config_value,
+            N'Ruta a data/processed/ utilizada por bronze.load_bronze' AS description
+    ) AS src
+    ON tgt.config_key = src.config_key
+    WHEN MATCHED THEN
+        UPDATE SET
+            tgt.config_value   = src.config_value,
+            tgt.description    = src.description,
+            tgt.dwh_updated_at = SYSDATETIME()
+    WHEN NOT MATCHED THEN
+        INSERT (config_key, config_value, description)
+        VALUES (src.config_key, src.config_value, src.description);
+END
+ELSE
+BEGIN
+    PRINT '>> AVISO: DATA_DIR no fue sustituida por SQLCMD; se usará el valor existente en etl.dwh_config.';
+END;
 GO
 
 -- Prueba de idempotencia: dos ejecuciones seguidas sin duplicar registros

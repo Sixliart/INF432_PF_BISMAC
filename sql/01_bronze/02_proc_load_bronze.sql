@@ -59,6 +59,11 @@ BEGIN
             THROW 50001, 'No se especificó @data_dir ni existe data_processed_dir en etl.dwh_config.', 1;
         END;
 
+        IF @base_dir LIKE N'%' + CHAR(36) + N'(%'
+        BEGIN
+            THROW 50002, 'La variable de ruta no fue sustituida (el script se ejecutó sin Modo SQLCMD). Ejecuta Invoke-BismacDwh desde PowerShell o llama: EXEC bronze.load_bronze @data_dir = N''<ruta_real_a_data_processed>'';', 1;
+        END;
+
         IF RIGHT(@base_dir, 1) IN (N'\', N'/')
             SET @base_dir = LEFT(@base_dir, LEN(@base_dir) - 1);
 

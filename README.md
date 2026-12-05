@@ -48,10 +48,8 @@ Fuentes → Bronze → Silver → Gold (SQL Server) → Python y Power BI
 
 ## Cómo reconstruir
 
-_Por completar a medida que existan los scripts._
-
 1. Descargar las fuentes y colocarlas en `data/raw/`.
-2. Preparar las fuentes (seudonimizar nombres).
-3. Ejecutar `sql/ejecutar_todo.sql`.
-4. Instalar `mineria/requirements.txt` y ejecutar los notebooks en orden.
+2. Ejecutar `python data/preparar_fuentes.py` para generar los archivos seudonimizados en `data/processed/`.
+3.Ejecutar instalar.bat (requiere SQL Server en .\SQLEXPRESS y sqlcmd). Borra y vuelve a crear bismac_dw.
+4. Instalar `mineria/requirements.txt` y ejecutar los notebooks (`01_prophet.ipynb`, `02_arima_y_comparacion.ipynb`, `03_kmeans.ipynb`, `04_dbscan.ipynb`) en orden.
 5. Abrir el informe de Power BI y actualizar.

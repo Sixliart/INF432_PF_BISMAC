@@ -51,6 +51,8 @@ BEGIN
         SET @source_table  = N'Calendario generado (2011-2015)';
         SET @start_time    = SYSDATETIME();
 
+        IF OBJECT_ID(N'tempdb..#dates_src') IS NOT NULL DROP TABLE #dates_src;
+
         ;WITH e1(n) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1
                         UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 1),
         e2(n) AS (SELECT 1 FROM e1 a CROSS JOIN e1 b),
@@ -60,64 +62,63 @@ BEGIN
                 ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) - 1 AS n
             FROM e4
         ),
-        dates_src AS (
-            SELECT
-                DATEADD(DAY, n, CAST('2011-01-01' AS DATE)) AS full_date
+        dates_base AS (
+            SELECT DATEADD(DAY, n, CAST('2011-01-01' AS DATE)) AS full_date
             FROM tally
-        ),
-        dates_enriched AS (
-            SELECT
-                YEAR(full_date) * 10000 + MONTH(full_date) * 100 + DAY(full_date) AS date_key,
-                full_date,
-                CAST(YEAR(full_date) AS SMALLINT)                                  AS year_num,
-                CAST(DATEPART(QUARTER, full_date) AS TINYINT)                      AS quarter_num,
-                CONCAT('Q', DATEPART(QUARTER, full_date))                          AS quarter_name,
-                CAST(MONTH(full_date) AS TINYINT)                                  AS month_num,
-                CASE MONTH(full_date)
-                    WHEN 1  THEN N'Enero'      WHEN 2  THEN N'Febrero'
-                    WHEN 3  THEN N'Marzo'      WHEN 4  THEN N'Abril'
-                    WHEN 5  THEN N'Mayo'       WHEN 6  THEN N'Junio'
-                    WHEN 7  THEN N'Julio'      WHEN 8  THEN N'Agosto'
-                    WHEN 9  THEN N'Septiembre' WHEN 10 THEN N'Octubre'
-                    WHEN 11 THEN N'Noviembre'  WHEN 12 THEN N'Diciembre'
-                END                                                                AS month_name,
-                CASE MONTH(full_date)
-                    WHEN 1  THEN N'Ene' WHEN 2  THEN N'Feb' WHEN 3  THEN N'Mar'
-                    WHEN 4  THEN N'Abr' WHEN 5  THEN N'May' WHEN 6  THEN N'Jun'
-                    WHEN 7  THEN N'Jul' WHEN 8  THEN N'Ago' WHEN 9  THEN N'Sep'
-                    WHEN 10 THEN N'Oct' WHEN 11 THEN N'Nov' WHEN 12 THEN N'Dic'
-                END                                                                AS month_short,
-                CONVERT(CHAR(7), full_date, 120)                                   AS year_month,
-                CAST(DATEPART(ISO_WEEK, full_date) AS TINYINT)                     AS week_of_year,
-                CAST(DAY(full_date) AS TINYINT)                                    AS day_of_month,
-                CAST(((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1) AS TINYINT) AS day_of_week, -- 1=Lun .. 7=Dom
-                CASE ((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1)
-                    WHEN 1 THEN N'Lunes'     WHEN 2 THEN N'Martes'
-                    WHEN 3 THEN N'Miércoles' WHEN 4 THEN N'Jueves'
-                    WHEN 5 THEN N'Viernes'   WHEN 6 THEN N'Sábado'
-                    WHEN 7 THEN N'Domingo'
-                END                                                                AS day_name,
-                CAST(CASE WHEN ((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1) IN (6, 7) THEN 1 ELSE 0 END AS BIT) AS is_weekend,
-                CAST(CASE WHEN MONTH(full_date) = 1  AND DAY(full_date) = 1  THEN 1 ELSE 0 END AS BIT) AS is_year_start,
-                CAST(CASE WHEN MONTH(full_date) = 12 AND DAY(full_date) = 31 THEN 1 ELSE 0 END AS BIT) AS is_year_end
-            FROM dates_src
         )
-        MERGE gold.dim_date AS tgt
-        USING dates_enriched AS src
-        ON tgt.date_key = src.date_key
-        WHEN NOT MATCHED THEN
-            INSERT (
-                date_key, full_date, year_num, quarter_num, quarter_name,
-                month_num, month_name, month_short, year_month,
-                week_of_year, day_of_month, day_of_week, day_name,
-                is_weekend, is_year_start, is_year_end
-            )
-            VALUES (
-                src.date_key, src.full_date, src.year_num, src.quarter_num, src.quarter_name,
-                src.month_num, src.month_name, src.month_short, src.year_month,
-                src.week_of_year, src.day_of_month, src.day_of_week, src.day_name,
-                src.is_weekend, src.is_year_start, src.is_year_end
-            );
+        SELECT
+            YEAR(full_date) * 10000 + MONTH(full_date) * 100 + DAY(full_date) AS date_key,
+            full_date,
+            CAST(YEAR(full_date) AS SMALLINT)                                  AS year_num,
+            CAST(DATEPART(QUARTER, full_date) AS TINYINT)                      AS quarter_num,
+            CONCAT('Q', DATEPART(QUARTER, full_date))                          AS quarter_name,
+            CAST(MONTH(full_date) AS TINYINT)                                  AS month_num,
+            CASE MONTH(full_date)
+                WHEN 1  THEN N'Enero'      WHEN 2  THEN N'Febrero'
+                WHEN 3  THEN N'Marzo'      WHEN 4  THEN N'Abril'
+                WHEN 5  THEN N'Mayo'       WHEN 6  THEN N'Junio'
+                WHEN 7  THEN N'Julio'      WHEN 8  THEN N'Agosto'
+                WHEN 9  THEN N'Septiembre' WHEN 10 THEN N'Octubre'
+                WHEN 11 THEN N'Noviembre'  WHEN 12 THEN N'Diciembre'
+            END                                                                AS month_name,
+            CASE MONTH(full_date)
+                WHEN 1  THEN N'Ene' WHEN 2  THEN N'Feb' WHEN 3  THEN N'Mar'
+                WHEN 4  THEN N'Abr' WHEN 5  THEN N'May' WHEN 6  THEN N'Jun'
+                WHEN 7  THEN N'Jul' WHEN 8  THEN N'Ago' WHEN 9  THEN N'Sep'
+                WHEN 10 THEN N'Oct' WHEN 11 THEN N'Nov' WHEN 12 THEN N'Dic'
+            END                                                                AS month_short,
+            CONVERT(CHAR(7), full_date, 120)                                   AS year_month,
+            CAST(DATEPART(ISO_WEEK, full_date) AS TINYINT)                     AS week_of_year,
+            CAST(DAY(full_date) AS TINYINT)                                    AS day_of_month,
+            CAST(((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1) AS TINYINT) AS day_of_week,
+            CASE ((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1)
+                WHEN 1 THEN N'Lunes'     WHEN 2 THEN N'Martes'
+                WHEN 3 THEN N'Miércoles' WHEN 4 THEN N'Jueves'
+                WHEN 5 THEN N'Viernes'   WHEN 6 THEN N'Sábado'
+                WHEN 7 THEN N'Domingo'
+            END                                                                AS day_name,
+            CAST(CASE WHEN ((DATEDIFF(DAY, '1900-01-01', full_date) % 7) + 1) IN (6, 7) THEN 1 ELSE 0 END AS BIT) AS is_weekend,
+            CAST(CASE WHEN MONTH(full_date) = 1  AND DAY(full_date) = 1  THEN 1 ELSE 0 END AS BIT) AS is_year_start,
+            CAST(CASE WHEN MONTH(full_date) = 12 AND DAY(full_date) = 31 THEN 1 ELSE 0 END AS BIT) AS is_year_end
+        INTO #dates_src
+        FROM dates_base;
+
+        INSERT INTO gold.dim_date (
+            date_key, full_date, year_num, quarter_num, quarter_name,
+            month_num, month_name, month_short, year_month,
+            week_of_year, day_of_month, day_of_week, day_name,
+            is_weekend, is_year_start, is_year_end
+        )
+        SELECT
+            s.date_key, s.full_date, s.year_num, s.quarter_num, s.quarter_name,
+            s.month_num, s.month_name, s.month_short, s.year_month,
+            s.week_of_year, s.day_of_month, s.day_of_week, s.day_name,
+            s.is_weekend, s.is_year_start, s.is_year_end
+        FROM #dates_src s
+        LEFT JOIN gold.dim_date t ON t.date_key = s.date_key
+        WHERE t.date_key IS NULL;
+
+        DROP TABLE #dates_src;
 
         SELECT @rows_loaded = COUNT(*) FROM gold.dim_date;
         SET @end_time       = SYSDATETIME();
@@ -140,23 +141,30 @@ BEGIN
         SET @source_table  = N'silver.gs_sales';
         SET @start_time    = SYSDATETIME();
 
-        ;WITH cust_src AS (
-            SELECT
-                person_key,
-                MAX(segment) AS segment
-            FROM silver.gs_sales
-            GROUP BY person_key
-        )
-        MERGE gold.dim_customer AS tgt
-        USING cust_src AS src
-        ON tgt.person_key = src.person_key
-        WHEN MATCHED AND tgt.segment <> src.segment THEN
-            UPDATE SET
-                tgt.segment         = src.segment,
-                tgt.dwh_update_date = SYSDATETIME()
-        WHEN NOT MATCHED THEN
-            INSERT (person_key, segment)
-            VALUES (src.person_key, src.segment);
+        IF OBJECT_ID(N'tempdb..#cust_src') IS NOT NULL DROP TABLE #cust_src;
+        SELECT
+            person_key,
+            MAX(segment) AS segment
+        INTO #cust_src
+        FROM silver.gs_sales
+        GROUP BY person_key;
+
+        UPDATE tgt
+        SET tgt.segment         = src.segment,
+            tgt.dwh_update_date = SYSDATETIME()
+        FROM gold.dim_customer tgt
+        INNER JOIN #cust_src src
+            ON tgt.person_key = src.person_key
+        WHERE tgt.segment <> src.segment;
+
+        INSERT INTO gold.dim_customer (person_key, segment)
+        SELECT src.person_key, src.segment
+        FROM #cust_src src
+        LEFT JOIN gold.dim_customer tgt
+            ON tgt.person_key = src.person_key
+        WHERE tgt.customer_key IS NULL;
+
+        DROP TABLE #cust_src;
 
         SELECT @rows_loaded = COUNT(*) FROM gold.dim_customer;
         SET @end_time       = SYSDATETIME();
@@ -188,7 +196,6 @@ BEGIN
         INTO #prd_src
         FROM silver.gs_sales;
 
-        -- Paso A: Cerrar versiones vigentes cuyo category o sub_category cambió
         UPDATE tgt
         SET
             tgt.dwh_valid_to    = DATEADD(DAY, -1, @today),
@@ -202,7 +209,6 @@ BEGIN
           AND tgt.product_key <> -1
           AND (tgt.category <> src.category OR tgt.sub_category <> src.sub_category);
 
-        -- Paso B: Insertar productos nuevos o nuevas versiones SCD2
         INSERT INTO gold.dim_product (
             product_id, product_name, category, sub_category,
             dwh_valid_from, dwh_valid_to, dwh_is_current
@@ -245,6 +251,8 @@ BEGIN
         SET @source_table  = N'silver.wb_country_metadata + silver.gs_sales';
         SET @start_time    = SYSDATETIME();
 
+        IF OBJECT_ID(N'tempdb..#geo_src') IS NOT NULL DROP TABLE #geo_src;
+
         ;WITH sales_countries AS (
             SELECT
                 country_code,
@@ -256,51 +264,55 @@ BEGIN
         pop_countries AS (
             SELECT DISTINCT country_code
             FROM silver.wb_population
-        ),
-        geo_src AS (
-            SELECT
-                COALESCE(m.country_code, sc.country_code)             AS country_code,
-                COALESCE(m.country_name_wb, sc.country_name_std)      AS country_name_std,
-                sc.country_name_gs,
-                m.region                                              AS wb_region,
-                m.income_group                                        AS wb_income_group,
-                CAST(CASE WHEN pc.country_code IS NOT NULL THEN 1 ELSE 0 END AS BIT) AS has_wb_population,
-                CAST(CASE WHEN sc.country_code IS NOT NULL THEN 1 ELSE 0 END AS BIT) AS in_sales_data
-            FROM silver.wb_country_metadata m
-            FULL OUTER JOIN sales_countries sc
-                ON sc.country_code = m.country_code
-            LEFT JOIN pop_countries pc
-                ON pc.country_code = COALESCE(m.country_code, sc.country_code)
-            WHERE ISNULL(m.is_aggregate, 0) = 0
         )
-        MERGE gold.dim_geography AS tgt
-        USING geo_src AS src
-        ON tgt.country_code = src.country_code
-        WHEN MATCHED AND (
-               tgt.country_name_std  <> src.country_name_std
-            OR ISNULL(tgt.country_name_gs, N'') <> ISNULL(src.country_name_gs, N'')
-            OR ISNULL(tgt.wb_region, N'')       <> ISNULL(src.wb_region, N'')
-            OR ISNULL(tgt.wb_income_group, N'') <> ISNULL(src.wb_income_group, N'')
-            OR tgt.has_wb_population <> src.has_wb_population
-            OR tgt.in_sales_data     <> src.in_sales_data
-        ) THEN
-            UPDATE SET
-                tgt.country_name_std  = src.country_name_std,
-                tgt.country_name_gs   = src.country_name_gs,
-                tgt.wb_region         = src.wb_region,
-                tgt.wb_income_group   = src.wb_income_group,
-                tgt.has_wb_population = src.has_wb_population,
-                tgt.in_sales_data     = src.in_sales_data,
-                tgt.dwh_update_date   = SYSDATETIME()
-        WHEN NOT MATCHED THEN
-            INSERT (
-                country_code, country_name_std, country_name_gs,
-                wb_region, wb_income_group, has_wb_population, in_sales_data
-            )
-            VALUES (
-                src.country_code, src.country_name_std, src.country_name_gs,
-                src.wb_region, src.wb_income_group, src.has_wb_population, src.in_sales_data
-            );
+        SELECT
+            COALESCE(m.country_code, sc.country_code)             AS country_code,
+            COALESCE(m.country_name_wb, sc.country_name_std)      AS country_name_std,
+            sc.country_name_gs,
+            m.region                                              AS wb_region,
+            m.income_group                                        AS wb_income_group,
+            CAST(CASE WHEN pc.country_code IS NOT NULL THEN 1 ELSE 0 END AS BIT) AS has_wb_population,
+            CAST(CASE WHEN sc.country_code IS NOT NULL THEN 1 ELSE 0 END AS BIT) AS in_sales_data
+        INTO #geo_src
+        FROM silver.wb_country_metadata m
+        FULL OUTER JOIN sales_countries sc
+            ON sc.country_code = m.country_code
+        LEFT JOIN pop_countries pc
+            ON pc.country_code = COALESCE(m.country_code, sc.country_code)
+        WHERE ISNULL(m.is_aggregate, 0) = 0;
+
+        UPDATE tgt
+        SET
+            tgt.country_name_std  = src.country_name_std,
+            tgt.country_name_gs   = src.country_name_gs,
+            tgt.wb_region         = src.wb_region,
+            tgt.wb_income_group   = src.wb_income_group,
+            tgt.has_wb_population = src.has_wb_population,
+            tgt.in_sales_data     = src.in_sales_data,
+            tgt.dwh_update_date   = SYSDATETIME()
+        FROM gold.dim_geography tgt
+        INNER JOIN #geo_src src
+            ON tgt.country_code = src.country_code
+        WHERE tgt.country_name_std  <> src.country_name_std
+           OR ISNULL(tgt.country_name_gs, N'') <> ISNULL(src.country_name_gs, N'')
+           OR ISNULL(tgt.wb_region, N'')       <> ISNULL(src.wb_region, N'')
+           OR ISNULL(tgt.wb_income_group, N'') <> ISNULL(src.wb_income_group, N'')
+           OR tgt.has_wb_population <> src.has_wb_population
+           OR tgt.in_sales_data     <> src.in_sales_data;
+
+        INSERT INTO gold.dim_geography (
+            country_code, country_name_std, country_name_gs,
+            wb_region, wb_income_group, has_wb_population, in_sales_data
+        )
+        SELECT
+            src.country_code, src.country_name_std, src.country_name_gs,
+            src.wb_region, src.wb_income_group, src.has_wb_population, src.in_sales_data
+        FROM #geo_src src
+        LEFT JOIN gold.dim_geography tgt
+            ON tgt.country_code = src.country_code
+        WHERE tgt.geography_key IS NULL;
+
+        DROP TABLE #geo_src;
 
         SELECT @rows_loaded = COUNT(*) FROM gold.dim_geography;
         SET @end_time       = SYSDATETIME();
@@ -323,32 +335,48 @@ BEGIN
         SET @source_table  = N'silver.gs_sales';
         SET @start_time    = SYSDATETIME();
 
-        ;WITH geodet_src AS (
-            SELECT DISTINCT
-                country_code,
-                country_name_std,
-                market,
-                region,
-                state,
-                city,
-                ISNULL(postal_code, N'N/D') AS postal_code
-            FROM silver.gs_sales
+        IF OBJECT_ID(N'tempdb..#geodet_src') IS NOT NULL DROP TABLE #geodet_src;
+        SELECT DISTINCT
+            country_code,
+            country_name_std,
+            market,
+            region,
+            state,
+            city,
+            ISNULL(postal_code, N'N/D') AS postal_code
+        INTO #geodet_src
+        FROM silver.gs_sales;
+
+        UPDATE tgt
+        SET
+            tgt.country_name_std = src.country_name_std,
+            tgt.dwh_update_date  = SYSDATETIME()
+        FROM gold.dim_geography_detail tgt
+        INNER JOIN #geodet_src src
+            ON tgt.country_code = src.country_code
+           AND tgt.market       = src.market
+           AND tgt.region       = src.region
+           AND tgt.state        = src.state
+           AND tgt.city         = src.city
+           AND tgt.postal_code  = src.postal_code
+        WHERE tgt.country_name_std <> src.country_name_std;
+
+        INSERT INTO gold.dim_geography_detail (
+            country_code, country_name_std, market, region, state, city, postal_code
         )
-        MERGE gold.dim_geography_detail AS tgt
-        USING geodet_src AS src
-        ON  tgt.country_code = src.country_code
-        AND tgt.market       = src.market
-        AND tgt.region       = src.region
-        AND tgt.state        = src.state
-        AND tgt.city         = src.city
-        AND tgt.postal_code  = src.postal_code
-        WHEN MATCHED AND tgt.country_name_std <> src.country_name_std THEN
-            UPDATE SET
-                tgt.country_name_std = src.country_name_std,
-                tgt.dwh_update_date  = SYSDATETIME()
-        WHEN NOT MATCHED THEN
-            INSERT (country_code, country_name_std, market, region, state, city, postal_code)
-            VALUES (src.country_code, src.country_name_std, src.market, src.region, src.state, src.city, src.postal_code);
+        SELECT
+            src.country_code, src.country_name_std, src.market, src.region, src.state, src.city, src.postal_code
+        FROM #geodet_src src
+        LEFT JOIN gold.dim_geography_detail tgt
+            ON tgt.country_code = src.country_code
+           AND tgt.market       = src.market
+           AND tgt.region       = src.region
+           AND tgt.state        = src.state
+           AND tgt.city         = src.city
+           AND tgt.postal_code  = src.postal_code
+        WHERE tgt.geography_detail_key IS NULL;
+
+        DROP TABLE #geodet_src;
 
         SELECT @rows_loaded = COUNT(*) FROM gold.dim_geography_detail;
         SET @end_time       = SYSDATETIME();
@@ -371,16 +399,20 @@ BEGIN
         SET @source_table  = N'silver.gs_sales';
         SET @start_time    = SYSDATETIME();
 
-        ;WITH ship_src AS (
-            SELECT DISTINCT ship_mode, order_priority
-            FROM silver.gs_sales
-        )
-        MERGE gold.dim_shipping AS tgt
-        USING ship_src AS src
-        ON tgt.ship_mode = src.ship_mode AND tgt.order_priority = src.order_priority
-        WHEN NOT MATCHED THEN
-            INSERT (ship_mode, order_priority)
-            VALUES (src.ship_mode, src.order_priority);
+        IF OBJECT_ID(N'tempdb..#ship_src') IS NOT NULL DROP TABLE #ship_src;
+        SELECT DISTINCT ship_mode, order_priority
+        INTO #ship_src
+        FROM silver.gs_sales;
+
+        INSERT INTO gold.dim_shipping (ship_mode, order_priority)
+        SELECT src.ship_mode, src.order_priority
+        FROM #ship_src src
+        LEFT JOIN gold.dim_shipping tgt
+            ON tgt.ship_mode      = src.ship_mode
+           AND tgt.order_priority = src.order_priority
+        WHERE tgt.shipping_key IS NULL;
+
+        DROP TABLE #ship_src;
 
         SELECT @rows_loaded = COUNT(*) FROM gold.dim_shipping;
         SET @end_time       = SYSDATETIME();
