@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+ 
+# BULK INSERT necesita los CSV tal cual (CRLF): Git no debe convertirlos
+*.csv -text
+*.bat text eol=crlf
+ 
