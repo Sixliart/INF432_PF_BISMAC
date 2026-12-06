@@ -7,3 +7,6 @@ __pycache__/
 .env
 data/raw/Global_Superstore*.csv
 reconstruccion_log.txt
+powerbi/*.pbip
+powerbi/*.Report/
+powerbi/*.SemanticModel/

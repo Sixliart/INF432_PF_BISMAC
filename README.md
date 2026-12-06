@@ -57,7 +57,7 @@ Fuentes (`data/raw/` → `data/processed/`) → `bronze` → `silver` → `gold`
    - `mineria/db_config.py` detecta automáticamente el driver disponible (`ODBC Driver 18`, `17`, `13`, `11`, `Native Client 11.0` o el driver nativo `SQL Server` de Windows) y la instancia local (`.\SQLEXPRESS`, `.`, `localhost`, `(localdb)\MSSQLLocalDB`).
    - Si tu entorno usa otra instancia o driver específico, puedes definir opcionalmente las variables de entorno `BISMAC_SQL_SERVER` y `BISMAC_ODBC_DRIVER` antes de ejecutar los notebooks.
 3. **Python 3.10–3.13** (64 bits) con entorno virtual recomendado.
-4. **Power BI Desktop** (para abrir/actualizar `powerbi/INF432_PF_BISMAC_Informes.pbip` / `.pbix`).
+4. **Power BI Desktop** (para abrir/actualizar `powerbi/INF432_PF_BISMAC_Informes.pbix`).
 
 ## Cómo reconstruir paso a paso
 
