@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "INF432_PF_BISMAC_Informes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8ebdddda-e164-41ee-9d66-fc03cf8eb853"
+  }
+}

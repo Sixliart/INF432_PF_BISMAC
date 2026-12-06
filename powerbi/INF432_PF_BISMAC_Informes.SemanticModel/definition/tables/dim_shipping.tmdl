@@ -1,0 +1,44 @@
+table dim_shipping
+	lineageTag: 9fdaabce-b7f3-4c30-a8ca-075f5d58ffec
+
+	column shipping_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 168c6ef2-1451-45e8-8121-11b19a517cb8
+		summarizeBy: none
+		sourceColumn: shipping_key
+
+	column ship_mode
+		dataType: string
+		lineageTag: 7cc7318b-d39c-44fe-99dc-c389fa13feab
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+	column order_priority
+		dataType: string
+		lineageTag: e62e4d73-94b4-47e7-8e4f-0a913ad85ff1
+		summarizeBy: none
+		sourceColumn: order_priority
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dad62277-30f9-4573-b95f-7a308ccb64eb
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	column dwh_update_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da492d82-090e-4c83-a6c7-762115f4e8a6
+		summarizeBy: none
+		sourceColumn: dwh_update_date
+
+	partition dim_shipping = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_dim_shipping = Source{[Schema="gold",Item="dim_shipping"]}[Data]
+			in
+			    gold_dim_shipping

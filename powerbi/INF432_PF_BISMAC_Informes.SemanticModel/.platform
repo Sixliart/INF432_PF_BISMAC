@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "INF432_PF_BISMAC_Informes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "29366227-8a34-4acb-b1d8-2ef0d202652c"
+  }
+}

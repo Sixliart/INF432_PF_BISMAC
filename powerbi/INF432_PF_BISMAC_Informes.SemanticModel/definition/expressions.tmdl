@@ -1,0 +1,4 @@
+expression SqlServerInstance = ".\\SQLEXPRESS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 90a9a6c6-7fb1-4fa7-8732-a60aa1f750c0
+
+	annotation PBI_ResultType = Text

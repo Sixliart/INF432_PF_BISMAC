@@ -1,0 +1,112 @@
+table fact_forecast
+	lineageTag: a3efb18a-be8b-4dfe-bbb4-674d6f0733b9
+
+	column forecast_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 33ee67d1-bcc0-4de1-9af2-c86b527b6a79
+		summarizeBy: none
+		sourceColumn: forecast_key
+
+	column decision_code
+		dataType: string
+		lineageTag: 9f7e215f-132e-4266-a9bd-832523b0288d
+		summarizeBy: none
+		sourceColumn: decision_code
+
+	column scope_name
+		dataType: string
+		lineageTag: 4329a4c8-c76b-45e7-b88d-02d40248e814
+		summarizeBy: none
+		sourceColumn: scope_name
+
+	column model_name
+		dataType: string
+		lineageTag: 4c2dd6e3-ef50-40ef-90db-b6140e85bfc0
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column period_type
+		dataType: string
+		lineageTag: 17460469-083a-4f24-afef-7c03dba42fdf
+		summarizeBy: none
+		sourceColumn: period_type
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c01afe98-fbe9-4920-85db-668e65c95295
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 49a63d53-cf25-4d88-836f-21f7f42f0c90
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column actual_sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d536f083-ffc7-4c3f-ac3b-7dc47fffd9f3
+		summarizeBy: sum
+		sourceColumn: actual_sales
+
+	column predicted_sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6ce5d77a-ed03-451e-b23c-0b07de8add22
+		summarizeBy: sum
+		sourceColumn: predicted_sales
+
+	column lower_ci_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8f88ad25-abca-4e80-b7c6-1833da43426c
+		summarizeBy: sum
+		sourceColumn: lower_ci_95
+
+	column upper_ci_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7258fdfa-d40d-42d7-8411-61ac55b0de90
+		summarizeBy: sum
+		sourceColumn: upper_ci_95
+
+	column rmse
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a315a524-96ce-4b01-892c-d3a2add16c06
+		summarizeBy: sum
+		sourceColumn: rmse
+
+	column mape
+		dataType: double
+		formatString: 0.00
+		lineageTag: aa4285a7-be27-4806-a113-1b9e59c1c5f4
+		summarizeBy: sum
+		sourceColumn: mape
+
+	column is_selected_model
+		dataType: boolean
+		formatString: "TRUE";"TRUE";"FALSE"
+		lineageTag: 181d6801-b9c6-452c-bc86-451f9c2a327b
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0975e7a7-17a5-4207-b89a-6ff048303da3
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	partition fact_forecast = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_fact_forecast = Source{[Schema="gold",Item="fact_forecast"]}[Data]
+			in
+			    gold_fact_forecast

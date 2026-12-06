@@ -1,0 +1,76 @@
+table dim_geography
+	lineageTag: a8819bcd-a2b6-4419-b078-57a796059379
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d3cebccc-292d-4d67-9485-9a743a2fa1c2
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column country_code
+		dataType: string
+		lineageTag: 444b259b-3c24-457e-8ef1-fb97bc285ca3
+		summarizeBy: none
+		sourceColumn: country_code
+
+	column country_name_std
+		dataType: string
+		lineageTag: 0694061c-1d81-452b-b7cf-5c7e4134793d
+		summarizeBy: none
+		sourceColumn: country_name_std
+
+	column country_name_gs
+		dataType: string
+		lineageTag: d1cdbce0-8fd2-4536-82d5-025db912fdde
+		summarizeBy: none
+		sourceColumn: country_name_gs
+
+	column wb_region
+		dataType: string
+		lineageTag: 4290ba17-5b1d-4af0-b7bb-99ca9bcf3cd7
+		summarizeBy: none
+		sourceColumn: wb_region
+
+	column wb_income_group
+		dataType: string
+		lineageTag: ff5bd7d9-bf18-47af-8bfc-d5c31a4ce52a
+		summarizeBy: none
+		sourceColumn: wb_income_group
+
+	column has_wb_population
+		dataType: boolean
+		formatString: "TRUE";"TRUE";"FALSE"
+		lineageTag: 6579d523-6899-4f7b-8aee-5205b6e040c9
+		summarizeBy: none
+		sourceColumn: has_wb_population
+
+	column in_sales_data
+		dataType: boolean
+		formatString: "TRUE";"TRUE";"FALSE"
+		lineageTag: d3425762-2bc3-4c97-823b-4d70eccfc0b1
+		summarizeBy: none
+		sourceColumn: in_sales_data
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d93c95d-be9f-4492-af65-c7ca8d0ee5b2
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	column dwh_update_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: abf107f2-94d5-4244-89fe-1ddbff169026
+		summarizeBy: none
+		sourceColumn: dwh_update_date
+
+	partition dim_geography = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_dim_geography = Source{[Schema="gold",Item="dim_geography"]}[Data]
+			in
+			    gold_dim_geography

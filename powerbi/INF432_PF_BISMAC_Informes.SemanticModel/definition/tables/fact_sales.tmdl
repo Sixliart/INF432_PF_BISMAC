@@ -1,0 +1,128 @@
+table fact_sales
+	lineageTag: e4018b7b-73ad-453c-ad0d-fecde12cbc27
+
+	column sales_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 41864319-ca28-405e-8de1-659adf2741d2
+		summarizeBy: none
+		sourceColumn: sales_key
+
+	column row_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c8fdca9-068b-4e6e-8ae2-3aa13f5ecc12
+		summarizeBy: none
+		sourceColumn: row_id
+
+	column order_id
+		dataType: string
+		lineageTag: 6ed3993a-4690-497d-a711-85701e8c321e
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 0f77154e-9368-4f75-9a20-1f1cb40514ff
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column order_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bab9a954-8ab5-444b-ab20-52eba11feea5
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column ship_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a718476c-96c6-40e8-9504-6abe0716e3ef
+		summarizeBy: none
+		sourceColumn: ship_date_key
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7322c7f0-0943-4d42-aca6-42423db40976
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ede61bb-eb7c-4ef6-b20a-783ec5b129c2
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bc8b139-b88a-4929-922e-bf0a9e2a556e
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column geography_detail_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d9ec64c1-eea8-4653-9e5c-b19cbe87a505
+		summarizeBy: none
+		sourceColumn: geography_detail_key
+
+	column shipping_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 89ab9b92-e817-4040-befc-b4914f9cf1d2
+		summarizeBy: none
+		sourceColumn: shipping_key
+
+	column sales_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 58b02802-55f2-45cf-adf1-605eee847bd6
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e15e5f20-ca32-47d0-b590-d16a3eb7e572
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column discount_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 00c21287-1d50-47e4-be7b-2e82e4c3d750
+		summarizeBy: sum
+		sourceColumn: discount_rate
+
+	column profit_amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d2750cd8-b81e-42dd-8802-8dee57a6e8cd
+		summarizeBy: sum
+		sourceColumn: profit_amount
+
+	column shipping_cost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f85458e8-2c1e-4aa5-820d-8278b0c61236
+		summarizeBy: sum
+		sourceColumn: shipping_cost
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c4664306-5bf7-4e67-9a5b-f68f93c4157c
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	partition fact_sales = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_fact_sales = Source{[Schema="gold",Item="fact_sales"]}[Data]
+			in
+			    gold_fact_sales

@@ -1,0 +1,562 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU10\", \"version\": \"5.59\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 2}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "1. Resumen Gerencial (D1-D3)",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 920,
+          "height": 45,
+          "config": "{\"name\": \"c7f8f63db3504623bc73\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 0, \"width\": 920, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"BISMAC \\u00b7 Resumen Gerencial (Apoya D1, D2 y D3)\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1B365D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 15,
+          "z": 2000,
+          "width": 140,
+          "height": 60,
+          "config": "{\"name\": \"ab7123c6c21d4773affb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 15, \"z\": 2000, \"width\": 140, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'A\\u00f1o'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1110,
+          "y": 15,
+          "z": 2000,
+          "width": 150,
+          "height": 60,
+          "config": "{\"name\": \"8e9fcfefdf1f4d278ca0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1110, \"y\": 15, \"z\": 2000, \"width\": 150, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Categor\\u00eda'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 110,
+          "config": "{\"name\": \"acb07ab3bf6440968eae\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas Totales'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 110,
+          "config": "{\"name\": \"96242b90d68743d78b95\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ganancia Total'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 110,
+          "config": "{\"name\": \"b408a9ae05784ca9af04\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Margen %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margen Neto %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 110,
+          "config": "{\"name\": \"61f8b14496e542da9344\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Pedidos Distintos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Pedidos Distintos\"}, \"Name\": \"Medidas_Bismac.Pedidos Distintos\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pedidos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 80,
+          "z": 1000,
+          "width": 240,
+          "height": 110,
+          "config": "{\"name\": \"aecad87b9e1d4faa900a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 80, \"z\": 1000, \"width\": 240, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Tasa Recompra 90d %\"}, \"Name\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recompra 90d (D2)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 210,
+          "z": 3000,
+          "width": 610,
+          "height": 240,
+          "config": "{\"name\": \"f831da9df2e64d028061\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 210, \"z\": 3000, \"width\": 610, \"height\": 240, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_product.category\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas y Ganancia por Categor\\u00eda'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 210,
+          "z": 3000,
+          "width": 610,
+          "height": 240,
+          "config": "{\"name\": \"d218efe3408a40ca8125\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 210, \"z\": 3000, \"width\": 610, \"height\": 240, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Evoluci\\u00f3n Anual de Ventas y Ganancia'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 3000,
+          "width": 610,
+          "height": 235,
+          "config": "{\"name\": \"dfe906f7d728429f9961\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 3000, \"width\": 610, \"height\": 235, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_geography_detail.market\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_geography_detail\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"market\"}, \"Name\": \"dim_geography_detail.market\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas por Mercado Comercial'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 465,
+          "z": 4000,
+          "width": 610,
+          "height": 235,
+          "config": "{\"name\": \"dedb3064440440a6b409\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 465, \"z\": 4000, \"width\": 610, \"height\": 235, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_customer.segment\"}, {\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}, {\"queryRef\": \"Medidas_Bismac.Margen %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_customer\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment\"}, \"Name\": \"dim_customer.segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Resumen de Segmentos y Mercados'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "2. Tiempo y Producto (D1)",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 920,
+          "height": 45,
+          "config": "{\"name\": \"27c0348007e94b6b81b1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 0, \"width\": 920, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Decisi\\u00f3n D1 \\u00b7 Comportamiento Temporal y Portafolio de Tecnolog\\u00eda\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1B365D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 15,
+          "z": 2000,
+          "width": 140,
+          "height": 60,
+          "config": "{\"name\": \"f3567b9fbce84030afc7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 15, \"z\": 2000, \"width\": 140, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'A\\u00f1o'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1110,
+          "y": 15,
+          "z": 2000,
+          "width": 150,
+          "height": 60,
+          "config": "{\"name\": \"79b7d5439d0749799f16\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1110, \"y\": 15, \"z\": 2000, \"width\": 150, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Categor\\u00eda'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"68556c2798124c76bd4e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ventas Tecnolog\\u00eda\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ventas Tecnolog\\u00eda\"}, \"Name\": \"Medidas_Bismac.Ventas Tecnolog\\u00eda\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas Technology'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"9f64e7b86b424bb9a069\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Margen Tecnolog\\u00eda %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Margen Tecnolog\\u00eda %\"}, \"Name\": \"Medidas_Bismac.Margen Tecnolog\\u00eda %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margen Technology %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"0d50445040cb45e68aaf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Unidades Vendidas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Unidades Vendidas\"}, \"Name\": \"Medidas_Bismac.Unidades Vendidas\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Unidades'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 965,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"4a28b2a0c76c42928b4f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Descuento Promedio %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Descuento Promedio %\"}, \"Name\": \"Medidas_Bismac.Descuento Promedio %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Descuento Prom.'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 3000,
+          "width": 760,
+          "height": 250,
+          "config": "{\"name\": \"26c8d1c320e845d8a873\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 3000, \"width\": 760, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}], \"Series\": [{\"queryRef\": \"dim_product.category\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"s\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Serie Mensual de Ventas por Categor\\u00eda (2011-2014)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 200,
+          "z": 3000,
+          "width": 460,
+          "height": 250,
+          "config": "{\"name\": \"15433f81074f48dd8a53\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 200, \"z\": 3000, \"width\": 460, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_product.sub_category\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"sub_category\"}, \"Name\": \"dim_product.sub_category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas y Ganancia por Subcategor\\u00eda'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 3000,
+          "width": 610,
+          "height": 235,
+          "config": "{\"name\": \"387448f2d96c40aaae35\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 3000, \"width\": 610, \"height\": 235, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.month_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Estacionalidad Mensual de Ventas'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 465,
+          "z": 4000,
+          "width": 610,
+          "height": 235,
+          "config": "{\"name\": \"f77096ecccd44e44b457\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 465, \"z\": 4000, \"width\": 610, \"height\": 235, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year_num\"}, {\"queryRef\": \"dim_product.category\"}, {\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Margen %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Desempe\\u00f1o Anual por Categor\\u00eda'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "3. Pronóstico D1 y D3",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 760,
+          "height": 45,
+          "config": "{\"name\": \"b53b25858e1245d18dca\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 0, \"width\": 760, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Decisiones D1 y D3 \\u00b7 Pron\\u00f3stico Prophet vs SARIMA (2014 Prueba y 2015)\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1B365D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 15,
+          "z": 2000,
+          "width": 140,
+          "height": 60,
+          "config": "{\"name\": \"1e870063fe3b4774bee0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 15, \"z\": 2000, \"width\": 140, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_forecast.decision_code\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_forecast\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"decision_code\"}, \"Name\": \"fact_forecast.decision_code\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Decisi\\u00f3n'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 955,
+          "y": 15,
+          "z": 2000,
+          "width": 150,
+          "height": 60,
+          "config": "{\"name\": \"e6f542a8ebde4e698e74\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 955, \"y\": 15, \"z\": 2000, \"width\": 150, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_forecast.scope_name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_forecast\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"scope_name\"}, \"Name\": \"fact_forecast.scope_name\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Alcance'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 15,
+          "z": 2000,
+          "width": 140,
+          "height": 60,
+          "config": "{\"name\": \"78e6514cfad24b6489dc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 15, \"z\": 2000, \"width\": 140, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_forecast.model_name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_forecast\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"model_name\"}, \"Name\": \"fact_forecast.model_name\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Modelo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"6edfe0d7a44145fdb16f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Venta Pronosticada (Sel.)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Venta Pronosticada (Sel.)\"}, \"Name\": \"Medidas_Bismac.Venta Pronosticada (Sel.)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pron\\u00f3stico (Modelo Ganador)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"3591027c9f1643069d83\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Presupuesto Inventario 90% (D1)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Presupuesto Inventario 90% (D1)\"}, \"Name\": \"Medidas_Bismac.Presupuesto Inventario 90% (D1)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Presupuesto Inventario 90% (D1)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"cff11061955641c69d94\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Presupuesto Publicidad 10% (D1)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Presupuesto Publicidad 10% (D1)\"}, \"Name\": \"Medidas_Bismac.Presupuesto Publicidad 10% (D1)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Presupuesto Publicidad 10% (D1)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 965,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"f448a4a7ec954b9f8d3c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.MAPE Promedio %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"MAPE Promedio %\"}, \"Name\": \"Medidas_Bismac.MAPE Promedio %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'MAPE Promedio %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 3000,
+          "width": 760,
+          "height": 260,
+          "config": "{\"name\": \"4713318003474d22af2e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 3000, \"width\": 760, \"height\": 260, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Venta Pronosticada (Todos)\"}], \"Series\": [{\"queryRef\": \"fact_forecast.model_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"s\", \"Entity\": \"fact_forecast\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"model_name\"}, \"Name\": \"fact_forecast.model_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Venta Pronosticada (Todos)\"}, \"Name\": \"Medidas_Bismac.Venta Pronosticada (Todos)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Comparaci\\u00f3n Mensual: Venta Real vs Pron\\u00f3stico por Modelo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 200,
+          "z": 3000,
+          "width": 460,
+          "height": 260,
+          "config": "{\"name\": \"b3c118cd0497437eacfc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 200, \"z\": 3000, \"width\": 460, \"height\": 260, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_month\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.IC 95% Inferior\"}, {\"queryRef\": \"Medidas_Bismac.Venta Pronosticada (Sel.)\"}, {\"queryRef\": \"Medidas_Bismac.IC 95% Superior\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_month\"}, \"Name\": \"dim_date.year_month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"IC 95% Inferior\"}, \"Name\": \"Medidas_Bismac.IC 95% Inferior\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Venta Pronosticada (Sel.)\"}, \"Name\": \"Medidas_Bismac.Venta Pronosticada (Sel.)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"IC 95% Superior\"}, \"Name\": \"Medidas_Bismac.IC 95% Superior\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Banda de Incertidumbre IC 95% (Modelo Seleccionado)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 475,
+          "z": 4000,
+          "width": 1240,
+          "height": 225,
+          "config": "{\"name\": \"556324fbb4a84959af68\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 475, \"z\": 4000, \"width\": 1240, \"height\": 225, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_forecast.decision_code\"}, {\"queryRef\": \"fact_forecast.scope_name\"}, {\"queryRef\": \"fact_forecast.model_name\"}, {\"queryRef\": \"fact_forecast.period_type\"}, {\"queryRef\": \"Medidas_Bismac.Venta Pronosticada (Todos)\"}, {\"queryRef\": \"Medidas_Bismac.MAPE Promedio %\"}, {\"queryRef\": \"Medidas_Bismac.RMSE Promedio\"}, {\"queryRef\": \"Medidas_Bismac.Desviaci\\u00f3n Pron\\u00f3stico %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_forecast\", \"Type\": 0}, {\"Name\": \"t4\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decision_code\"}, \"Name\": \"fact_forecast.decision_code\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"scope_name\"}, \"Name\": \"fact_forecast.scope_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"model_name\"}, \"Name\": \"fact_forecast.model_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"period_type\"}, \"Name\": \"fact_forecast.period_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t4\"}}, \"Property\": \"Venta Pronosticada (Todos)\"}, \"Name\": \"Medidas_Bismac.Venta Pronosticada (Todos)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t4\"}}, \"Property\": \"MAPE Promedio %\"}, \"Name\": \"Medidas_Bismac.MAPE Promedio %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t4\"}}, \"Property\": \"RMSE Promedio\"}, \"Name\": \"Medidas_Bismac.RMSE Promedio\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t4\"}}, \"Property\": \"Desviaci\\u00f3n Pron\\u00f3stico %\"}, \"Name\": \"Medidas_Bismac.Desviaci\\u00f3n Pron\\u00f3stico %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Detalle de Evaluaci\\u00f3n y Presupuesto Proyectado (gold.fact_forecast)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "4. Segmentación Clientes (D2)",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 760,
+          "height": 45,
+          "config": "{\"name\": \"00d6d6f09f7f44e29754\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 0, \"width\": 760, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Decisi\\u00f3n D2 \\u00b7 Segmentaci\\u00f3n de Clientes (K-means y DBSCAN) y Campa\\u00f1as\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1B365D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 15,
+          "z": 2000,
+          "width": 220,
+          "height": 60,
+          "config": "{\"name\": \"d8f8463d1c91408c949d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 15, \"z\": 2000, \"width\": 220, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_customer_segment.algorithm_name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_customer_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"algorithm_name\"}, \"Name\": \"fact_customer_segment.algorithm_name\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Algoritmo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1040,
+          "y": 15,
+          "z": 2000,
+          "width": 220,
+          "height": 60,
+          "config": "{\"name\": \"7edb609048424e61b002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1040, \"y\": 15, \"z\": 2000, \"width\": 220, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_customer_segment.cluster_label\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_customer_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"cluster_label\"}, \"Name\": \"fact_customer_segment.cluster_label\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cl\\u00faster / Campa\\u00f1a'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 105,
+          "config": "{\"name\": \"927b4658568e4bc884fb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Clientes Segmentados\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Clientes Segmentados\"}, \"Name\": \"Medidas_Bismac.Clientes Segmentados\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Clientes'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 105,
+          "config": "{\"name\": \"24fe82bd177945fbabd1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Tasa Recompra 90d %\"}, \"Name\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tasa Recompra 90d'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 105,
+          "config": "{\"name\": \"a5a22df81740496b8c09\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Recencia Promedio (d\\u00edas)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Recencia Promedio (d\\u00edas)\"}, \"Name\": \"Medidas_Bismac.Recencia Promedio (d\\u00edas)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recencia Prom. (d\\u00edas)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 80,
+          "z": 1000,
+          "width": 235,
+          "height": 105,
+          "config": "{\"name\": \"3cc9eeef5ff14b9997b3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 80, \"z\": 1000, \"width\": 235, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Frecuencia Promedio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Frecuencia Promedio\"}, \"Name\": \"Medidas_Bismac.Frecuencia Promedio\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Frecuencia Prom.'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 80,
+          "z": 1000,
+          "width": 240,
+          "height": 105,
+          "config": "{\"name\": \"f0a21892555e45ad9a1a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 80, \"z\": 1000, \"width\": 240, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Monto Monetario Promedio\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Monto Monetario Promedio\"}, \"Name\": \"Medidas_Bismac.Monto Monetario Promedio\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ticket Total Prom.'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 3000,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"332d1a9a30c34b62a1d8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 3000, \"width\": 610, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_customer_segment.cluster_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Clientes Segmentados\"}], \"Series\": [{\"queryRef\": \"fact_customer_segment.algorithm_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"fact_customer_segment\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"cluster_label\"}, \"Name\": \"fact_customer_segment.cluster_label\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"algorithm_name\"}, \"Name\": \"fact_customer_segment.algorithm_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Clientes Segmentados\"}, \"Name\": \"Medidas_Bismac.Clientes Segmentados\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Clientes por Cl\\u00faster y Algoritmo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 200,
+          "z": 3000,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"6f05202f00d9441482ee\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 200, \"z\": 3000, \"width\": 610, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_customer_segment.cluster_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Tasa Recompra 90d %\"}], \"Series\": [{\"queryRef\": \"fact_customer_segment.algorithm_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"fact_customer_segment\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"cluster_label\"}, \"Name\": \"fact_customer_segment.cluster_label\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"algorithm_name\"}, \"Name\": \"fact_customer_segment.algorithm_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Tasa Recompra 90d %\"}, \"Name\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tasa de Recompra 90 D\\u00edas (%) por Cl\\u00faster'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 4000,
+          "width": 1240,
+          "height": 235,
+          "config": "{\"name\": \"943e1c6d7d944c4ab97f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 4000, \"width\": 1240, \"height\": 235, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_customer_segment.algorithm_name\"}, {\"queryRef\": \"fact_customer_segment.cluster_label\"}, {\"queryRef\": \"Medidas_Bismac.Clientes Segmentados\"}, {\"queryRef\": \"Medidas_Bismac.Recencia Promedio (d\\u00edas)\"}, {\"queryRef\": \"Medidas_Bismac.Frecuencia Promedio\"}, {\"queryRef\": \"Medidas_Bismac.Monto Monetario Promedio\"}, {\"queryRef\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_customer_segment\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"algorithm_name\"}, \"Name\": \"fact_customer_segment.algorithm_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cluster_label\"}, \"Name\": \"fact_customer_segment.cluster_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Clientes Segmentados\"}, \"Name\": \"Medidas_Bismac.Clientes Segmentados\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Recencia Promedio (d\\u00edas)\"}, \"Name\": \"Medidas_Bismac.Recencia Promedio (d\\u00edas)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Frecuencia Promedio\"}, \"Name\": \"Medidas_Bismac.Frecuencia Promedio\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Monto Monetario Promedio\"}, \"Name\": \"Medidas_Bismac.Monto Monetario Promedio\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Tasa Recompra 90d %\"}, \"Name\": \"Medidas_Bismac.Tasa Recompra 90d %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Perfil RFM, Rentabilidad y Tasa de Recompra por Segmento (gold.fact_customer_segment)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSection5",
+      "displayName": "5. Países D3 (AUS-FRA-DEU)",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 0,
+          "width": 920,
+          "height": 45,
+          "config": "{\"name\": \"06b704ee814c4a268a1b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 0, \"width\": 920, \"height\": 45, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Decisi\\u00f3n D3 \\u00b7 Expansi\\u00f3n Anual: Australia vs Francia vs Alemania\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"18pt\", \"color\": \"#1B365D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 15,
+          "z": 2000,
+          "width": 140,
+          "height": 60,
+          "config": "{\"name\": \"9d76ca7b97e6411788cf\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 15, \"z\": 2000, \"width\": 140, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'A\\u00f1o'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1110,
+          "y": 15,
+          "z": 2000,
+          "width": 150,
+          "height": 60,
+          "config": "{\"name\": \"3b20c85a358f4d949238\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1110, \"y\": 15, \"z\": 2000, \"width\": 150, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_geography.country_name_std\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_geography\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"country_name_std\"}, \"Name\": \"dim_geography.country_name_std\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pa\\u00eds'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"33cfe737de2b42d08eff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas Pa\\u00edses D3'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"0da21562e9fc4769a996\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ganancia Pa\\u00edses D3'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"00ee060940d146c7a9c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Margen %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margen Promedio %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 965,
+          "y": 80,
+          "z": 1000,
+          "width": 295,
+          "height": 105,
+          "config": "{\"name\": \"9171272776424db8bea9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 80, \"z\": 1000, \"width\": 295, \"height\": 105, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ventas per C\\u00e1pita\"}, \"Name\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas / Habitante'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 3000,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"1dbd63c76dc44cf5bcd5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 3000, \"width\": 610, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}], \"Series\": [{\"queryRef\": \"dim_geography.country_name_std\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"s\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"country_name_std\"}, \"Name\": \"dim_geography.country_name_std\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Crecimiento Anual de Ventas (2011-2014)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 200,
+          "z": 3000,
+          "width": 610,
+          "height": 250,
+          "config": "{\"name\": \"1b4dadd3a98c438f8bc6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 200, \"z\": 3000, \"width\": 610, \"height\": 250, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_geography.country_name_std\", \"active\": true}], \"Y\": [{\"queryRef\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}, {\"queryRef\": \"Medidas_Bismac.Margen %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"m0\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"country_name_std\"}, \"Name\": \"dim_geography.country_name_std\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Ventas per C\\u00e1pita\"}, \"Name\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ventas per C\\u00e1pita y Margen por Pa\\u00eds'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 4000,
+          "width": 1240,
+          "height": 235,
+          "config": "{\"name\": \"49227fa2600445218b3d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 4000, \"width\": 1240, \"height\": 235, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_geography.country_name_std\"}, {\"queryRef\": \"dim_date.year_num\"}, {\"queryRef\": \"Medidas_Bismac.Ventas Totales\"}, {\"queryRef\": \"Medidas_Bismac.Ganancia Total\"}, {\"queryRef\": \"Medidas_Bismac.Margen %\"}, {\"queryRef\": \"Medidas_Bismac.Poblaci\\u00f3n Total\"}, {\"queryRef\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}, {\"queryRef\": \"Medidas_Bismac.Crecimiento YoY %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Medidas_Bismac\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"country_name_std\"}, \"Name\": \"dim_geography.country_name_std\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Ventas Totales\"}, \"Name\": \"Medidas_Bismac.Ventas Totales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Ganancia Total\"}, \"Name\": \"Medidas_Bismac.Ganancia Total\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Margen %\"}, \"Name\": \"Medidas_Bismac.Margen %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Poblaci\\u00f3n Total\"}, \"Name\": \"Medidas_Bismac.Poblaci\\u00f3n Total\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Ventas per C\\u00e1pita\"}, \"Name\": \"Medidas_Bismac.Ventas per C\\u00e1pita\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Crecimiento YoY %\"}, \"Name\": \"Medidas_Bismac.Crecimiento YoY %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Matriz Comparativa Anual (Ventas, Poblaci\\u00f3n, Ventas/Hab., Crecimiento YoY % y Margen %)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[{\"name\": \"74e8a1962c5540fa\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"dim_geography\"}}, \"Property\": \"country_name_std\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"dim_geography\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"country_name_std\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'Australia'\"}}], [{\"Literal\": {\"Value\": \"'France'\"}}], [{\"Literal\": {\"Value\": \"'Germany'\"}}]]}}}]}, \"type\": \"Categorical\"}]"
+    }
+  ]
+}

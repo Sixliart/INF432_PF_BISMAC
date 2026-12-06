@@ -1,0 +1,53 @@
+table fact_population
+	lineageTag: 876c9abb-860f-498c-830f-85d17916901f
+
+	column population_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 90fcba26-d607-4b68-8f03-fd88485fedc5
+		summarizeBy: none
+		sourceColumn: population_key
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 33a35091-af40-4843-8454-181fe516851e
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 884c38d1-2edc-46ae-b201-59703d4a76b7
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 91d1760c-040f-4661-8db1-7968c8862c2e
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column population_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 87cc3bd8-010d-4343-b4d3-94b7787bdf25
+		summarizeBy: sum
+		sourceColumn: population_total
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: be64b870-aef2-4c9d-afbf-4d79717ce256
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	partition fact_population = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_fact_population = Source{[Schema="gold",Item="fact_population"]}[Data]
+			in
+			    gold_fact_population

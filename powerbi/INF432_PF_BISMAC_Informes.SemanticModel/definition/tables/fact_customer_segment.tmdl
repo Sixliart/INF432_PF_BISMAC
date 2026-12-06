@@ -1,0 +1,100 @@
+table fact_customer_segment
+	lineageTag: dbc647de-0909-4d98-84c0-68ce87c66869
+
+	column customer_segment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c9822124-769b-4c65-a8e5-aa01d4127114
+		summarizeBy: none
+		sourceColumn: customer_segment_key
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a0f6364-41f7-42fc-87a5-1bed116f2dbd
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column algorithm_name
+		dataType: string
+		lineageTag: dd11f418-5181-44a3-ac57-e049f407819e
+		summarizeBy: none
+		sourceColumn: algorithm_name
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: be9f3b10-0a3c-4aa2-9918-66868038435d
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column cluster_label
+		dataType: string
+		lineageTag: 99020510-b1dd-452f-a7c9-adfa043b4047
+		summarizeBy: none
+		sourceColumn: cluster_label
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 6678e72c-b6e2-40dc-813d-1f3ee9285500
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+	column frequency_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: a1fca2bc-d993-426d-ad49-6d95b6611eaa
+		summarizeBy: sum
+		sourceColumn: frequency_orders
+
+	column monetary_sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e26d63c3-f76d-4955-9f65-f5b0913fb490
+		summarizeBy: sum
+		sourceColumn: monetary_sales
+
+	column total_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ca37c60-98a5-44c1-9975-1d16fbc25782
+		summarizeBy: sum
+		sourceColumn: total_profit
+
+	column avg_discount
+		dataType: double
+		formatString: 0.00
+		lineageTag: 59921592-0824-4922-bdc3-e1cbb122c84e
+		summarizeBy: sum
+		sourceColumn: avg_discount
+
+	column repurchase_90d_flag
+		dataType: boolean
+		formatString: "TRUE";"TRUE";"FALSE"
+		lineageTag: 8584afc8-6841-417d-ace3-0bc49aacf3d7
+		summarizeBy: none
+		sourceColumn: repurchase_90d_flag
+
+	column silhouette_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 169742c2-60b8-461f-bc3f-a5d5dae27da3
+		summarizeBy: sum
+		sourceColumn: silhouette_score
+
+	column dwh_create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 19a3917e-0466-4af3-bb04-5da1a452c210
+		summarizeBy: none
+		sourceColumn: dwh_create_date
+
+	partition fact_customer_segment = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database(SqlServerInstance, "bismac_dw"),
+			    gold_fact_customer_segment = Source{[Schema="gold",Item="fact_customer_segment"]}[Data]
+			in
+			    gold_fact_customer_segment

@@ -1,4 +1,17 @@
 # Dependencias para los notebooks de minería de datos (INF432 · Bismac)
+#
+# Requisitos previos del sistema (Windows):
+#   1. Python 3.10 - 3.13 (recomendado 64 bits).
+#   2. SQL Server 2017+ (Express o Developer) y utilidades sqlcmd.
+#   3. Driver ODBC para SQL Server: recomendado "ODBC Driver 17 for SQL Server"
+#      u "ODBC Driver 18 for SQL Server" (Microsoft ODBC Driver for SQL Server).
+#      Nota: mineria/db_config.py detecta automáticamente el driver disponible
+#      (18, 17, 13, 11, Native Client o "SQL Server" nativo de Windows) y la
+#      instancia local (.\SQLEXPRESS, ., localhost, LocalDB).
+#   4. Compilador/herramientas de Prophet: Prophet instala cmdstanpy + cmdstan
+#      automáticamente con pip; si falla en una PC sin internet, usar conda o
+#      ruedas precompiladas.
+#
 # Conexión a la capa Gold en SQL Server (sin credenciales en código)
 pyodbc>=5.1
 SQLAlchemy>=2.0
