@@ -20,7 +20,7 @@ Rubro: comercio.
 | N.º | Decisión | Decisor | Frecuencia | KPI | Técnica |
 |---|---|---|---|---|---|
 | D1 | Cuánto presupuestar el próximo mes para inventario y publicidad de Tecnología | Gerente comercial | Mensual | Desviación = (venta real − pronosticada) / pronosticada | Prophet, SARIMA y Seasonal Naive |
-| D2 | Qué campaña ofrecer a cada grupo de clientes | Jefe de marketing | Mensual | Recompra = clientes del grupo que vuelven a comprar en 90 días / clientes del grupo | K-means (`k=4`) y DBSCAN |
+| D2 | Qué campaña ofrecer a cada grupo de clientes | Jefe de marketing | Mensual | Actividad 90d = clientes del grupo con compra en últimos 90 días (`recency_days <= 90`) / clientes del grupo (y recompra histórica) | K-means (`k=4`) y DBSCAN |
 | D3 | En qué país reforzar la inversión: Australia, Francia o Alemania | Gerencia general | Anual | Crecimiento = (ventas del año − ventas del año anterior) / ventas del año anterior; Margen = ganancia / ventas | Prophet y SARIMA por país, ventas por habitante y rentabilidad |
 
 Preguntas analíticas:

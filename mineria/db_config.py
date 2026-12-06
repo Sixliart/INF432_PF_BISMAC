@@ -5,8 +5,9 @@ Resuelve incompatibilidades entre equipos Windows / SQL Server:
   (ODBC Driver 18/17/13/11, SQL Server Native Client o el driver nativo
   ``SQL Server`` incluido en Windows), permitiendo override con
   ``BISMAC_ODBC_DRIVER``.
-- Detecta automáticamente la instancia local de SQL Server (``.\SQLEXPRESS``,
-  ``.``, ``localhost``, ``(localdb)\MSSQLLocalDB``) si no se define
+- Detecta automáticamente las instancias locales instaladas vía Registro de
+  Windows (p. ej. ``.\SQLEXPRESS``, ``.`` para instancia por defecto) con
+  respaldo a ``localhost`` y ``(localdb)\MSSQLLocalDB``, si no se define
   ``BISMAC_SQL_SERVER``.
 - Usa autenticación integrada de Windows por defecto y admite credenciales
   opcionales únicamente mediante variables de entorno (nunca en código).
@@ -31,12 +32,14 @@ ODBC_DRIVER_PRIORITY: tuple[str, ...] = (
     "SQL Server",
 )
 
-SQL_SERVER_CANDIDATES: tuple[str, ...] = (
+SQL_SERVER_FALLBACKS: tuple[str, ...] = (
     r".\SQLEXPRESS",
     ".",
     "localhost",
     r"(localdb)\MSSQLLocalDB",
 )
+
+_RESOLVED_CACHE: dict[tuple[str, str], str] = {}
 
 
 def detectar_driver_odbc(driver: str | None = None) -> str:
@@ -64,7 +67,44 @@ def detectar_driver_odbc(driver: str | None = None) -> str:
     )
 
 
-def _construir_engine(server: str, database: str, driver: str) -> Engine:
+def _detectar_instancias_windows() -> list[str]:
+    """Consulta el Registro de Windows para listar instancias locales reales."""
+    instancias: list[str] = []
+    try:
+        import winreg  # solo disponible en Windows
+
+        flags = [winreg.KEY_READ]
+        if hasattr(winreg, "KEY_WOW64_64KEY"):
+            flags.append(winreg.KEY_READ | winreg.KEY_WOW64_64KEY)
+
+        vistas_vistas: set[str] = set()
+        for access in flags:
+            try:
+                with winreg.OpenKey(
+                    winreg.HKEY_LOCAL_MACHINE,
+                    r"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL",
+                    0,
+                    access,
+                ) as key:
+                    idx = 0
+                    while True:
+                        try:
+                            name, _, _ = winreg.EnumValue(key, idx)
+                            idx += 1
+                            target = "." if name.upper() == "MSSQLSERVER" else rf".\{name}"
+                            if target not in vistas_vistas:
+                                vistas_vistas.add(target)
+                                instancias.append(target)
+                        except OSError:
+                            break
+            except OSError:
+                continue
+    except Exception:
+        return []
+    return instancias
+
+
+def _construir_engine(server: str, database: str, driver: str, timeout: int = 12) -> Engine:
     user = os.getenv("BISMAC_SQL_USER", "").strip()
     pwd = os.getenv("BISMAC_SQL_PASSWORD", "").strip()
     auth = f"UID={user};PWD={pwd};" if user and pwd else "Trusted_Connection=yes;"
@@ -83,7 +123,7 @@ def _construir_engine(server: str, database: str, driver: str) -> Engine:
     return create_engine(
         f"mssql+pyodbc:///?odbc_connect={params}",
         fast_executemany=True,
-        connect_args={"timeout": 3},
+        connect_args={"timeout": timeout},
     )
 
 
@@ -98,17 +138,29 @@ def crear_engine_gold(
 
     srv_explicit = (server or os.getenv("BISMAC_SQL_SERVER", "")).strip()
     if srv_explicit:
-        engine = _construir_engine(srv_explicit, db, drv)
+        engine = _construir_engine(srv_explicit, db, drv, timeout=15)
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         return engine
 
+    cached = _RESOLVED_CACHE.get((db, drv))
+    if cached:
+        return _construir_engine(cached, db, drv, timeout=15)
+
+    reg_instances = _detectar_instancias_windows()
+    candidatos = reg_instances if reg_instances else list(SQL_SERVER_FALLBACKS)
+    for fb in SQL_SERVER_FALLBACKS:
+        if fb not in candidatos:
+            candidatos.append(fb)
+
     errores: list[str] = []
-    for candidato in SQL_SERVER_CANDIDATES:
-        engine = _construir_engine(candidato, db, drv)
+    for candidato in candidatos:
+        timeout = 12 if candidato in reg_instances else 6
+        engine = _construir_engine(candidato, db, drv, timeout=timeout)
         try:
             with engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
+            _RESOLVED_CACHE[(db, drv)] = candidato
             return engine
         except Exception as exc:  # noqa: BLE001 - se prueban instancias candidatas
             engine.dispose()
