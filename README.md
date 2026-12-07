@@ -79,3 +79,6 @@ Fuentes (`data/raw/` → `data/processed/`) → `bronze` → `silver` → `gold`
    python -m nbconvert --to notebook --execute --inplace mineria/04_dbscan.ipynb
    ```
 4. Abrir el informe de Power BI en `powerbi/` y actualizar si se cambió la instancia del servidor (`Transformar datos -> Editar parámetros -> SqlServerInstance`).
+
+
+#Proyecto terminado. no se realizan mas cambios
